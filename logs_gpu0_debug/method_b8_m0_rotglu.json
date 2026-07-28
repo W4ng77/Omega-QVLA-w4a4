@@ -1,0 +1,84 @@
+{
+  "baseline_compiled_16bit": {
+    "finite": true,
+    "max_ms": 276.1677596718073,
+    "mean_ms": 275.01662876456976,
+    "median_ms": 275.0270990654826,
+    "min_ms": 274.05403926968575,
+    "p95_ms": 276.1677596718073,
+    "samples_ms": [
+      274.767043069005,
+      276.1677596718073,
+      275.0440016388893,
+      275.2578239887953,
+      275.0101964920759,
+      274.05403926968575,
+      274.523489177227,
+      275.56610852479935,
+      274.30333010852337,
+      275.4724957048893
+    ],
+    "warmup_ms": [
+      24691.590448841453,
+      4424.708401784301,
+      292.1453546732664,
+      277.4608861654997,
+      275.62855929136276,
+      275.1449141651392
+    ]
+  },
+  "config": {
+    "batch": 8,
+    "compile_mode": "max-autotune",
+    "iterations": 10,
+    "mode": 0,
+    "note": "fixed order (16bit then method), same process",
+    "pack": "/ceph/workspace/xinyu/omega_packs/pi05_object/quantized.pt",
+    "rot_impl": "rotglu",
+    "timing_scope": "model.sample_actions",
+    "warmup": 6
+  },
+  "experiment": "pi05_libero_omega_method_real_params_speed",
+  "omega_method_compiled": {
+    "finite": false,
+    "max_ms": 226.15336626768112,
+    "mean_ms": 225.44924411922693,
+    "median_ms": 225.70133302360773,
+    "min_ms": 224.16208311915398,
+    "p95_ms": 226.15336626768112,
+    "samples_ms": [
+      225.22526420652866,
+      225.96202977001667,
+      226.00234858691692,
+      225.24114325642586,
+      226.1013686656952,
+      225.91598145663738,
+      224.16208311915398,
+      224.24217127263546,
+      226.15336626768112,
+      225.48668459057808
+    ],
+    "warmup_ms": [
+      228067.35200434923,
+      20453.998278826475,
+      256.06646575033665,
+      226.45027190446854,
+      224.59202632308006,
+      224.16131384670734
+    ]
+  },
+  "replacement": {
+    "act_scale": "pack act_scale_table -> kernel smooth slot",
+    "custom_op": "omega::method_linear",
+    "installed_layers": 36,
+    "mode": "full method (in-rot + smooth + W4A4 + out-rot)",
+    "pack_seconds": 0.8879687115550041,
+    "projections": [
+      "gate_proj",
+      "up_proj"
+    ],
+    "rot_impl": "rotglu",
+    "weights": "pack weight_res_q (rotated GPTQ), repacked RTN group-64"
+  },
+  "speedup_vs_compiled_16bit": 1.2185444161143504
+}
