@@ -8,7 +8,13 @@ from the existing submission.
 
 ## 6.4 Real-Quantized Kernel Implementation
 
-We deploy Ω-QVLA with **true INT4×INT4 Tensor Core execution**. Native INT4
+We implement a **true INT4×INT4 Tensor Core backend** for Ω-QVLA and
+benchmark it on Pi-0.5. Latency of the dense quantize/GEMM pipeline is
+independent of weight values, so timing uses RTN-packed placeholder weights
+in the exact deployment format; the composite rotation folds offline into
+the packed weights (QuaRot-style absorption through RMSNorm), and the
+per-channel smoothing divide that hosts the per-step activation scales is
+executed in every timed run. Native INT4
 Tensor Cores are available on NVIDIA architectures from Turing through Ada
 (SM75–SM89, including A100 and the RTX 40 series) and were removed only in
 Hopper (SM90). Our runtime therefore dispatches by architecture: on
@@ -78,3 +84,10 @@ single gate/up 1.41×.
   ablation motivating shape dispatch).
 * The 4080 SUPER supports true W4A4; running this kit there completes the
   same-GPU W4A8-vs-W4A4 comparison.
+* Latency value-independence is the standard kernel-benchmark argument: no
+  data-dependent control flow in dense INT4 MMA or the fused quantize; the
+  smoothing divide is exercised (with unit scales) in every measurement, so
+  installing calibrated per-step scales adds zero cost. In the dispatched
+  configuration the per-step table touches only 16-bit expert layers anyway.
+* Accuracy numbers (Table 2) come from the simulated-quantization pipeline;
+  no accuracy claim is attached to these latency runs.
