@@ -139,6 +139,7 @@ SimplerEnv/
 
 # Experiment runtime artifacts
 .bench_mode
+.realquant_build/
 cache/
 examples/Libero/eval/MUJOCO_LOG.TXT
 
